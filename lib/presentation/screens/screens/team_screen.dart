@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-import '../app_theme.dart';
-import '../widgets/common_widgets.dart';
+import 'package:teamflow/core/theme/app_theme.dart';
+import 'package:teamflow/presentation/widgets/widgets/app_searchbar.dart';
+import 'package:teamflow/presentation/widgets/widgets/common_widgets.dart';
+import 'package:teamflow/presentation/widgets/widgets/gradient_button.dart';
 
 class TeamScreen extends StatefulWidget {
   const TeamScreen({super.key});

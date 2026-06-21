@@ -4,9 +4,9 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:teamflow/core/theme/app_theme.dart';
+import 'package:teamflow/presentation/widgets/widgets/gradient_button.dart';
 
-import '../app_theme.dart';
-import '../widgets/common_widgets.dart';
 import 'main_shell.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -16,8 +16,7 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen>
-    with TickerProviderStateMixin {
+class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin {
   final _emailCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
   bool _rememberMe = false;
@@ -28,9 +27,8 @@ class _LoginScreenState extends State<LoginScreen>
   @override
   void initState() {
     super.initState();
-    _bgAnimCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 12))
-          ..repeat();
+    _bgAnimCtrl = AnimationController(vsync: this, duration: const Duration(seconds: 12))
+      ..repeat();
   }
 
   @override
@@ -74,20 +72,16 @@ class _LoginScreenState extends State<LoginScreen>
           isDesktop
               ? Row(children: [
                   Expanded(flex: 5, child: _LeftPanel()),
-                  Expanded(
-                      flex: 4,
-                      child: _RightPanel(
-                        emailCtrl: _emailCtrl,
-                        passCtrl: _passCtrl,
-                        rememberMe: _rememberMe,
-                        obscurePass: _obscurePass,
-                        isLoading: _isLoading,
-                        onRememberMe: (v) =>
-                            setState(() => _rememberMe = v ?? false),
-                        onToggleObscure: () =>
-                            setState(() => _obscurePass = !_obscurePass),
-                        onLogin: _login,
-                      )),
+                  Expanded(flex: 4, child: _RightPanel(
+                    emailCtrl: _emailCtrl,
+                    passCtrl: _passCtrl,
+                    rememberMe: _rememberMe,
+                    obscurePass: _obscurePass,
+                    isLoading: _isLoading,
+                    onRememberMe: (v) => setState(() => _rememberMe = v ?? false),
+                    onToggleObscure: () => setState(() => _obscurePass = !_obscurePass),
+                    onLogin: _login,
+                  )),
                 ])
               : _MobileLogin(
                   emailCtrl: _emailCtrl,
@@ -96,8 +90,7 @@ class _LoginScreenState extends State<LoginScreen>
                   obscurePass: _obscurePass,
                   isLoading: _isLoading,
                   onRememberMe: (v) => setState(() => _rememberMe = v ?? false),
-                  onToggleObscure: () =>
-                      setState(() => _obscurePass = !_obscurePass),
+                  onToggleObscure: () => setState(() => _obscurePass = !_obscurePass),
                   onLogin: _login,
                 ),
         ],
@@ -140,30 +133,10 @@ class _BgPainter extends CustomPainter {
     );
 
     final orbs = [
-      (
-        0.15 + math.sin(t * 2 * math.pi) * 0.05,
-        0.3 + math.cos(t * 2 * math.pi) * 0.04,
-        220.0,
-        AppColors.primary
-      ),
-      (
-        0.6 + math.cos(t * 2 * math.pi * 0.7) * 0.06,
-        0.15 + math.sin(t * 2 * math.pi * 0.7) * 0.05,
-        180.0,
-        AppColors.purple
-      ),
-      (
-        0.25 + math.sin(t * 2 * math.pi * 1.2) * 0.04,
-        0.7 + math.cos(t * 2 * math.pi * 1.2) * 0.06,
-        150.0,
-        AppColors.accent
-      ),
-      (
-        0.75 + math.cos(t * 2 * math.pi * 0.9) * 0.05,
-        0.6 + math.sin(t * 2 * math.pi * 0.9) * 0.04,
-        160.0,
-        AppColors.secondary
-      ),
+      (0.15 + math.sin(t * 2 * math.pi) * 0.05, 0.3 + math.cos(t * 2 * math.pi) * 0.04, 220.0, AppColors.primary),
+      (0.6 + math.cos(t * 2 * math.pi * 0.7) * 0.06, 0.15 + math.sin(t * 2 * math.pi * 0.7) * 0.05, 180.0, AppColors.purple),
+      (0.25 + math.sin(t * 2 * math.pi * 1.2) * 0.04, 0.7 + math.cos(t * 2 * math.pi * 1.2) * 0.06, 150.0, AppColors.accent),
+      (0.75 + math.cos(t * 2 * math.pi * 0.9) * 0.05, 0.6 + math.sin(t * 2 * math.pi * 0.9) * 0.04, 160.0, AppColors.secondary),
     ];
 
     for (final orb in orbs) {
@@ -199,10 +172,7 @@ class _LeftPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Logo
-          _Logo()
-              .animate()
-              .fadeIn(duration: 600.ms)
-              .slideX(begin: -0.1, end: 0),
+          _Logo().animate().fadeIn(duration: 600.ms).slideX(begin: -0.1, end: 0),
 
           const Spacer(),
 
@@ -216,10 +186,7 @@ class _LeftPanel extends StatelessWidget {
               height: 1.1,
               letterSpacing: -2,
             ),
-          )
-              .animate()
-              .fadeIn(delay: 200.ms, duration: 700.ms)
-              .slideY(begin: 0.15, end: 0),
+          ).animate().fadeIn(delay: 200.ms, duration: 700.ms).slideY(begin: 0.15, end: 0),
 
           const SizedBox(height: 20),
 
@@ -240,18 +207,12 @@ class _LeftPanel extends StatelessWidget {
             runSpacing: 10,
             children: [
               const _FeaturePill(icon: Icons.bolt, label: 'Real-time sync'),
-              const _FeaturePill(
-                  icon: Icons.group_outlined, label: 'Team collaboration'),
-              const _FeaturePill(
-                  icon: Icons.analytics_outlined, label: 'Smart analytics'),
-              const _FeaturePill(
-                  icon: Icons.security_outlined, label: 'SOC2 compliant'),
-            ]
-                .indexed
-                .map((e) => e.$2.animate().fadeIn(
-                    delay: Duration(milliseconds: 500 + e.$1 * 80),
-                    duration: 500.ms))
-                .toList(),
+              const _FeaturePill(icon: Icons.group_outlined, label: 'Team collaboration'),
+              const _FeaturePill(icon: Icons.analytics_outlined, label: 'Smart analytics'),
+              const _FeaturePill(icon: Icons.security_outlined, label: 'SOC2 compliant'),
+            ].indexed.map((e) =>
+              e.$2.animate().fadeIn(delay: Duration(milliseconds: 500 + e.$1 * 80), duration: 500.ms)
+            ).toList(),
           ),
 
           const SizedBox(height: 60),
@@ -273,10 +234,7 @@ class _LeftPanel extends StatelessWidget {
                           height: 32,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
-                              colors: [
-                                AppColors.projectColors[i],
-                                AppColors.projectColors[i + 1]
-                              ],
+                              colors: [AppColors.projectColors[i], AppColors.projectColors[i + 1]],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             ),
@@ -302,8 +260,7 @@ class _LeftPanel extends StatelessWidget {
                   ),
                   Text(
                     'trust TeamFlow worldwide',
-                    style: GoogleFonts.outfit(
-                        fontSize: 12, color: AppColors.textSecondary),
+                    style: GoogleFonts.outfit(fontSize: 12, color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -362,10 +319,7 @@ class _Logo extends StatelessWidget {
             gradient: AppColors.primaryGradient,
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
-              BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.4),
-                  blurRadius: 16,
-                  offset: const Offset(0, 4)),
+              BoxShadow(color: AppColors.primary.withValues(alpha: 0.4), blurRadius: 16, offset: const Offset(0, 4)),
             ],
           ),
           child: const Icon(Icons.bolt, color: Colors.white, size: 22),
@@ -413,8 +367,7 @@ class _RightPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border(
-            left: BorderSide(color: AppColors.border.withValues(alpha: 0.5))),
+        border: Border(left: BorderSide(color: AppColors.border.withValues(alpha: 0.5))),
       ),
       child: Center(
         child: SingleChildScrollView(
@@ -541,8 +494,7 @@ class _LoginCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 'Sign in to your workspace',
-                style: GoogleFonts.outfit(
-                    fontSize: 14, color: AppColors.textSecondary),
+                style: GoogleFonts.outfit(fontSize: 14, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 28),
 
@@ -577,8 +529,7 @@ class _LoginCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Text(
                       'or continue with email',
-                      style: GoogleFonts.outfit(
-                          fontSize: 11, color: AppColors.textTertiary),
+                      style: GoogleFonts.outfit(fontSize: 11, color: AppColors.textTertiary),
                     ),
                   ),
                   const Expanded(child: Divider(color: AppColors.border)),
@@ -592,8 +543,7 @@ class _LoginCard extends StatelessWidget {
               const SizedBox(height: 6),
               TextField(
                 controller: emailCtrl,
-                style: GoogleFonts.outfit(
-                    fontSize: 14, color: AppColors.textPrimary),
+                style: GoogleFonts.outfit(fontSize: 14, color: AppColors.textPrimary),
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(
                   hintText: 'you@company.com',
@@ -609,17 +559,14 @@ class _LoginCard extends StatelessWidget {
               TextField(
                 controller: passCtrl,
                 obscureText: obscurePass,
-                style: GoogleFonts.outfit(
-                    fontSize: 14, color: AppColors.textPrimary),
+                style: GoogleFonts.outfit(fontSize: 14, color: AppColors.textPrimary),
                 decoration: InputDecoration(
                   hintText: '••••••••',
                   prefixIcon: const Icon(Icons.lock_outline, size: 18),
                   suffixIcon: GestureDetector(
                     onTap: onToggleObscure,
                     child: Icon(
-                      obscurePass
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
+                      obscurePass ? Icons.visibility_outlined : Icons.visibility_off_outlined,
                       size: 18,
                       color: AppColors.textTertiary,
                     ),
@@ -647,15 +594,13 @@ class _LoginCard extends StatelessWidget {
                                 ? AppColors.primary
                                 : Colors.transparent,
                           ),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(4)),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
                         ),
                       ),
                       const SizedBox(width: 8),
                       Text(
                         'Remember me',
-                        style: GoogleFonts.outfit(
-                            fontSize: 13, color: AppColors.textSecondary),
+                        style: GoogleFonts.outfit(fontSize: 13, color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -690,8 +635,7 @@ class _LoginCard extends StatelessWidget {
               Center(
                 child: RichText(
                   text: TextSpan(
-                    style: GoogleFonts.outfit(
-                        fontSize: 13, color: AppColors.textSecondary),
+                    style: GoogleFonts.outfit(fontSize: 13, color: AppColors.textSecondary),
                     children: [
                       const TextSpan(text: 'No account? '),
                       TextSpan(
@@ -710,10 +654,7 @@ class _LoginCard extends StatelessWidget {
           ),
         ),
       ),
-    )
-        .animate()
-        .fadeIn(delay: 200.ms, duration: 700.ms)
-        .slideY(begin: 0.08, end: 0);
+    ).animate().fadeIn(delay: 200.ms, duration: 700.ms).slideY(begin: 0.08, end: 0);
   }
 }
 
@@ -740,8 +681,7 @@ class _SocialButton extends StatefulWidget {
   final String label;
   final VoidCallback onTap;
 
-  const _SocialButton(
-      {required this.icon, required this.label, required this.onTap});
+  const _SocialButton({required this.icon, required this.label, required this.onTap});
 
   @override
   State<_SocialButton> createState() => _SocialButtonState();
@@ -763,8 +703,7 @@ class _SocialButtonState extends State<_SocialButton> {
           decoration: BoxDecoration(
             color: _hovered ? AppColors.bgCardHover : AppColors.bgCard,
             borderRadius: BorderRadius.circular(AppRadius.md),
-            border: Border.all(
-                color: _hovered ? AppColors.borderLight : AppColors.border),
+            border: Border.all(color: _hovered ? AppColors.borderLight : AppColors.border),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,

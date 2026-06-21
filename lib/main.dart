@@ -1,9 +1,9 @@
-import 'package:flutter/gestures.dart';
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import 'app_theme.dart';
-import 'screens/login_screen.dart';
+import 'package:teamflow/core/routing/app_router.dart';
+import 'package:teamflow/core/theme/app_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,11 +20,11 @@ class TeamFlowApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'TeamFlow',
       theme: AppTheme.dark,
       debugShowCheckedModeBanner: false,
-      home: const LoginScreen(),
+      routerConfig: AppRouter.router,
       builder: (context, child) {
         return ScrollConfiguration(
           behavior: const _SmoothScrollBehavior(),

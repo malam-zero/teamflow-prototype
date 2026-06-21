@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../app_theme.dart';
-import '../widgets/common_widgets.dart';
+import 'package:teamflow/core/theme/app_theme.dart';
+import 'package:teamflow/presentation/widgets/widgets/common_widgets.dart';
 import 'dashboard_screen.dart';
+import 'settings_screen.dart';
 import 'tasks_screen.dart';
 import 'team_screen.dart';
-import 'settings_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});

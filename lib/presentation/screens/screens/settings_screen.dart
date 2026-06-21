@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../app_theme.dart';
-import '../widgets/common_widgets.dart';
+import 'package:teamflow/core/theme/app_theme.dart';
+import 'package:teamflow/presentation/widgets/widgets/common_widgets.dart';
+import 'package:teamflow/presentation/widgets/widgets/gradient_button.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});

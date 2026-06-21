@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-import '../app_theme.dart';
-import '../widgets/common_widgets.dart';
+import 'package:teamflow/core/theme/app_theme.dart';
+import 'package:teamflow/presentation/screens/widgets/greeting_row.dart';
+import 'package:teamflow/presentation/widgets/widgets/app_bar.dart';
+import 'package:teamflow/presentation/widgets/widgets/app_searchbar.dart';
+import 'package:teamflow/presentation/widgets/widgets/common_widgets.dart';
+import 'package:teamflow/presentation/widgets/widgets/stat_card.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -11,6 +14,7 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: const MyAppBar(),
       backgroundColor: AppColors.bg,
       body: Column(
         children: [
@@ -24,8 +28,8 @@ class DashboardScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _GreetingRow(),
-                      const SizedBox(height: 24),
+                      const GreetingRow(),
+                      const SizedBox(height: 20),
                       _StatsGrid(isWide: isWide),
                       const SizedBox(height: 28),
                       if (isWide) _WideChartRow() else _NarrowChartColumn(),
@@ -72,41 +76,9 @@ class _TopBar extends StatelessWidget {
         color: AppColors.bgSurface,
         border: Border(bottom: BorderSide(color: AppColors.border)),
       ),
-      child: Row(
+      child: const Row(
         children: [
-          const AppSearchBar(),
-          const Spacer(),
-          const NotificationBell(count: 3),
-          const SizedBox(width: 12),
-          Container(
-            height: 40,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            decoration: BoxDecoration(
-              color: AppColors.bgCard,
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Row(
-              children: [
-                const UserAvatar(
-                    name: 'Alex Morgan',
-                    color: AppColors.primary,
-                    size: 26,
-                    isOnline: true),
-                const SizedBox(width: 8),
-                Text(
-                  'Alex Morgan',
-                  style: GoogleFonts.outfit(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.textPrimary),
-                ),
-                const SizedBox(width: 6),
-                const Icon(Icons.expand_more,
-                    size: 14, color: AppColors.textTertiary),
-              ],
-            ),
-          ),
+          AppSearchBar(),
         ],
       ),
     );
@@ -116,42 +88,6 @@ class _TopBar extends StatelessWidget {
 // ============================================================
 // GREETING
 // ============================================================
-class _GreetingRow extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Good morning, Alex 👋',
-              style: GoogleFonts.outfit(
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
-                letterSpacing: -0.5,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'You have 12 tasks due today and 3 meetings',
-              style: GoogleFonts.outfit(
-                  fontSize: 14, color: AppColors.textSecondary),
-            ),
-          ],
-        ).animate().fadeIn(duration: 500.ms).slideY(begin: 0.1, end: 0),
-        GradientButton(
-          label: 'New Project',
-          icon: Icons.add,
-          height: 42,
-          onPressed: () {},
-        ).animate().fadeIn(delay: 200.ms, duration: 500.ms),
-      ],
-    );
-  }
-}
 
 // ============================================================
 // STATS GRID
@@ -209,7 +145,7 @@ class _StatsGrid extends StatelessWidget {
             crossAxisCount: cols,
             crossAxisSpacing: 14,
             mainAxisSpacing: 14,
-            childAspectRatio: constraints.maxWidth > 700 ? 1.25 : 1.3,
+            childAspectRatio: constraints.maxWidth > 700 ? 1.1 : 1.0,
           ),
           itemCount: stats.length,
           itemBuilder: (context, i) => StatCard(
