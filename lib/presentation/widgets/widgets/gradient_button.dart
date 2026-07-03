@@ -28,6 +28,7 @@ class GradientButton extends StatefulWidget {
   @override
   State<GradientButton> createState() => _GradientButtonState();
 }
+
 class _GradientButtonState extends State<GradientButton> {
   bool _hovered = false;
 
